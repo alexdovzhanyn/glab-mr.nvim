@@ -15,7 +15,7 @@ Vibe-coded tool to create GitLab merge requests from Neovim using `glab`, with a
 
 ```lua
 {
-  dir = vim.fn.expand("~/personal/glab-mr.nvim"),
+  'alexdovzhanyn/glab-mr.nvim',
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-telescope/telescope.nvim",
