@@ -59,6 +59,7 @@ require("glab_mr").setup({
   title_from_branch = true,
   ticket_pattern = "^[Hh][Uu][Bb]%-%d+",
   confirm_push = true,
+  trigger_pipeline_after_create = false, -- when true: runs `glab ci run --branch <source>`
   keymaps = {
     create = "<leader>mc",
   },

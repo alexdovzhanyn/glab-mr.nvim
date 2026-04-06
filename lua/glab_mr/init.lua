@@ -8,6 +8,7 @@ local defaults = {
   title_from_branch = true,
   ticket_pattern = "^[Hh][Uu][Bb]%-%d+",
   confirm_push = true,
+  trigger_pipeline_after_create = false,
   keymaps = {
     create = "<leader>mc",
   },
@@ -117,6 +118,7 @@ function M.create()
 
       runner.run_flow(ctx, spec, {
         confirm_push = M.opts.confirm_push,
+        trigger_pipeline_after_create = M.opts.trigger_pipeline_after_create,
       })
     end)
   end)

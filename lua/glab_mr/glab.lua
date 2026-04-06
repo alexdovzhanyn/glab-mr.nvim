@@ -59,6 +59,15 @@ local function cmd_string(args)
   return util.cmd_to_string(cmd)
 end
 
+local function build_glab_pipeline_cmd(spec)
+  return {
+    "ci",
+    "run",
+    "--branch",
+    spec.source_branch,
+  }
+end
+
 local function show_job_output(title, res, extra_lines, opts)
   extra_lines = extra_lines or {}
   local lines = {}
@@ -143,6 +152,20 @@ function M.run_flow(ctx, spec, opts)
 
         if res.code == 0 and url then
           maybe_open_and_copy(buf, win, url)
+        end
+
+        if res.code == 0 and opts.trigger_pipeline_after_create == true then
+          local p_args = build_glab_pipeline_cmd(spec)
+          local p_cmd_str = cmd_string(p_args)
+          ui.info("Triggering pipeline…")
+          run_glab_async(p_args, ctx.repo_root, function(p_res)
+            show_job_output(
+              p_res.code == 0 and "Pipeline triggered" or "Pipeline trigger failed",
+              p_res,
+              { ("Command: `%s`"):format(p_cmd_str) },
+              { filetype = "markdown" }
+            )
+          end)
         end
       end)
     end
